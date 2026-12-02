@@ -10,7 +10,7 @@ wincondition = {
 }
 #variablar för vad datorn väljer respektive spelaren
 cpuchoice = ""
-pchoice = ""
+pchoice = "" 
 #start på spelet
 print("Nu ska vi spela Sten, Sax eller Påse!\n\nJag är python311\n")
 user = input("Ange användarnamn ---> ")
@@ -18,10 +18,15 @@ user = input("Ange användarnamn ---> ")
 while True:
     try:
         repeat = int(input("\nHur många omgångar vill du köra? ---> "))
-        break
     except ValueError:
         print("Skriv en giltig siffra.")
         continue
+
+    if repeat < 1:
+        print("Du måste köra minst 1 omgång.")
+        continue
+
+    break
 #spel loopen
 while True:
     for i in range(repeat):
