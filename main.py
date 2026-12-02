@@ -56,7 +56,7 @@ while True:
         print("\nDet blev oavgjort!\n")
     else:
         print("\nDu förlorade matchen!\n")
-    print(f"Du fick {points} poäng\n Python311 fick {cpupoints} poäng\n")
+    print(f"Du fick {points} poäng\nPython311 fick {cpupoints} poäng\n")
     play_again = input("Vill du spela igen? J/N ---> ").lower()
     if play_again in ["ja", "j"]:
         while True:
