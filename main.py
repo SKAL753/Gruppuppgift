@@ -49,55 +49,58 @@ def ar_ordet_gissat(hemligt_ord, rätt_gissade_bokstäver):
 
 
 # Svårighetsgrad är proportionell med längden av orden som ska gissas, hemlig svårighetsgrad nummer 100 som är super svår med långa ord.
-vald_svårighetsgrad = input(
-    "Vilken svårighetsgrad vill du spela på? (1-10): "
-).strip()
+GILTIGA_NIVÅER = set(range(1, 11)) | {100}
 
-if vald_svårighetsgrad.isdigit() and (
-    1 <= int(vald_svårighetsgrad) <= 10 or int(vald_svårighetsgrad) == 100
-):
+while True:
+    svar = input("Vilken svårighetsgrad vill du spela på? (1-10): ").strip()
+    try:
+        vald_svårighetsgrad = int(svar)
+    except ValueError:
+        print("Skriv en siffra, inte bokstäver.")
+        continue
 
-    hemligt_ord = random.choice(ordlista[int(vald_svårighetsgrad)]).upper()
+    if vald_svårighetsgrad in GILTIGA_NIVÅER:
+        break
+    print("Ogiltig svårighetsgrad. Välj ett tal mellan 1 och 10.")
 
-    rätt_gissade_bokstäver = []
-    fel_gissade_bokstäver = []
-    antal_försök_kvar = 9
+hemligt_ord = random.choice(ordlista[vald_svårighetsgrad]).upper()
+    
+rätt_gissade_bokstäver = []
+fel_gissade_bokstäver = []
+antal_försök_kvar = 9
 
-    print("\nGissa bokstäverna i ordet!")
+print("\nGissa bokstäverna i ordet!")
 
-    while antal_försök_kvar > 0:
+while antal_försök_kvar > 0:
 
-        # Visar ordet och spelinformation, funktionen som anropas är definerad tidigare.
-        visa_ord(hemligt_ord, rätt_gissade_bokstäver)
-        visa_spelstatus(antal_försök_kvar, fel_gissade_bokstäver)
+    # Visar ordet och spelinformation, funktionen som anropas är definerad tidigare.
+    visa_ord(hemligt_ord, rätt_gissade_bokstäver)
+    visa_spelstatus(antal_försök_kvar, fel_gissade_bokstäver)
 
-        # Kollar om alla bokstäver är gissade, isånafall säger den grattis och visar ordet som va den rundan.
-        if ar_ordet_gissat(hemligt_ord, rätt_gissade_bokstäver):
-            print("\nGrattis! Du gissade rätt!")
-            print("Ordet var:", hemligt_ord)
-            break
+    # Kollar om alla bokstäver är gissade, isånafall säger den grattis och visar ordet som va den rundan.
+    if ar_ordet_gissat(hemligt_ord, rätt_gissade_bokstäver):
+        print("\nGrattis! Du gissade rätt!")
+        print("Ordet var:", hemligt_ord)
+        break
 
-        # Hämtar och kontrollerar användarens gissning genom att anropa funktionen med villkoren rätt gissade och fel gissade.
-        gissad_bokstav = kontrollera_gissning(
-            rätt_gissade_bokstäver,
-            fel_gissade_bokstäver
-        )
+    # Hämtar och kontrollerar användarens gissning genom att anropa funktionen med villkoren rätt gissade och fel gissade.
+    gissad_bokstav = kontrollera_gissning(
+        rätt_gissade_bokstäver,
+        fel_gissade_bokstäver
+    )
 
-        if gissad_bokstav is None:
-            continue
+    if gissad_bokstav is None:
+        continue
 
-        if gissad_bokstav in hemligt_ord:
-            rätt_gissade_bokstäver.append(gissad_bokstav)
-            print("Rätt gissat!")
-
-        else:
-            fel_gissade_bokstäver.append(gissad_bokstav)
-            antal_försök_kvar -= 1
-            print("Fel gissat!")
+    if gissad_bokstav in hemligt_ord:
+        rätt_gissade_bokstäver.append(gissad_bokstav)
+        print("Rätt gissat!")
 
     else:
-        print("\nDu har slut på försök!")
-        print("Rätt ord var:", hemligt_ord)
+        fel_gissade_bokstäver.append(gissad_bokstav)
+        antal_försök_kvar -= 1
+        print("Fel gissat!")
 
 else:
-    print("Ogiltig svårighetsgrad. Välj ett tal mellan 1 och 10.")
+    print("\nDu har slut på försök!")
+    print("Rätt ord var:", hemligt_ord)
