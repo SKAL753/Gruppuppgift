@@ -69,5 +69,6 @@ while True:
                 continue
         continue
     else:
+        print("Inte giltig input, asvslutar programmet")
         break
     
